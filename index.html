@@ -1,0 +1,732 @@
+Welcome to the world of Charu. Yep That's me you probably wondered how you ended up in my website. Let's explore about me together! Hope you enjoy the journey.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARUHASINI B S — Software Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root{
+  --sky:#5C94FC;
+  --sky-deep:#2038EC;
+  --brick:#B53120;
+  --brick-dark:#7A1E12;
+  --ground:#CE4A28;
+  --block:#D97C39;
+  --block-light:#FCBC38;
+  --pipe:#00A800;
+  --pipe-dark:#007800;
+  --cream:#FCE8B8;
+  --ink:#1A0E00;
+  --white:#fff;
+  --coin:#FCD858;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'VT323', monospace;
+  font-size:20px;
+  color:var(--cream);
+  background:var(--ink);
+  image-rendering:pixelated;
+  overflow-x:hidden;
+}
+h1,h2,h3,.pixel{font-family:'Press Start 2P', monospace;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--block-light);color:var(--ink);}
+
+/* ---------- scrollbar (retro brick) ---------- */
+::-webkit-scrollbar{width:14px;}
+::-webkit-scrollbar-track{background:var(--brick-dark);}
+::-webkit-scrollbar-thumb{background:var(--block-light);border:3px solid var(--ink);}
+
+/* ================= SCREEN SWITCHING ================= */
+.screen{
+  min-height:100vh;
+  display:none;
+  position:relative;
+  flex-direction:column;
+  align-items:center;
+}
+#title{display:flex;}
+#play:target{display:flex;}
+#settings:target{display:flex;}
+#help:target{display:flex;}
+body:has(#play:target) #title,
+body:has(#settings:target) #title,
+body:has(#help:target) #title{display:none;}
+
+/* ================= REDUCED MOTION ================= */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important;}
+}
+
+/* ================= TITLE SCREEN ================= */
+#title{
+  width:100%;
+  min-height:100vh;
+  background:linear-gradient(var(--sky), var(--sky) 70%, var(--sky-deep) 100%);
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+.hud-bar{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:18px 24px;
+  font-size:14px;
+  letter-spacing:1px;
+  z-index:5;
+  color:var(--white);
+  text-shadow:2px 2px var(--ink);
+}
+.clouds{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+.cloud{
+  position:absolute;
+  background:var(--white);
+  border-radius:40% 40% 0 0;
+  opacity:.95;
+}
+.cloud::before,.cloud::after{
+  content:"";position:absolute;background:var(--white);border-radius:50%;
+}
+.cloud1{width:90px;height:32px;top:12%;left:-15%;animation:drift 26s linear infinite;}
+.cloud1::before{width:40px;height:40px;top:-18px;left:10px;}
+.cloud1::after{width:30px;height:30px;top:-12px;left:50px;}
+.cloud2{width:60px;height:22px;top:22%;left:-10%;animation:drift 18s linear infinite;animation-delay:6s;}
+.cloud2::before{width:26px;height:26px;top:-12px;left:6px;}
+.cloud2::after{width:20px;height:20px;top:-8px;left:32px;}
+.cloud3{width:110px;height:36px;top:8%;left:-20%;animation:drift 34s linear infinite;animation-delay:2s;}
+.cloud3::before{width:48px;height:48px;top:-22px;left:14px;}
+.cloud3::after{width:34px;height:34px;top:-14px;left:62px;}
+@keyframes drift{ from{transform:translateX(0);} to{transform:translateX(140vw);} }
+
+.hills{position:absolute;bottom:120px;left:0;width:100%;height:140px;z-index:1;}
+.hill{
+  position:absolute;bottom:0;
+  width:0;height:0;
+  border-left:90px solid transparent;
+  border-right:90px solid transparent;
+  border-bottom:120px solid #00A800;
+  opacity:.9;
+}
+.hill::after{content:"";position:absolute;left:-70px;top:70px;width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:90px solid #009000;}
+.hillA{left:2%;}
+.hillB{left:55%;transform:scale(.8);}
+
+.bushes{position:absolute;bottom:120px;left:0;width:100%;z-index:2;display:flex;gap:60px;padding-left:20px;}
+.bush{width:70px;height:34px;background:#1FA61F;border-radius:50% 50% 0 0;box-shadow:22px 0 0 -4px #1FA61F, -22px 0 0 -4px #1FA61F;}
+
+.ground{
+  position:absolute;bottom:0;left:0;width:100%;height:120px;z-index:3;
+  background:repeating-linear-gradient(90deg, var(--ground) 0 38px, var(--brick-dark) 38px 40px),
+             repeating-linear-gradient(0deg, var(--ground) 0 38px, var(--brick-dark) 38px 40px);
+  border-top:6px solid var(--ink);
+}
+
+.logo-wrap{position:relative;z-index:4;text-align:center;margin-top:6vh;}
+.logo{
+  display:inline-block;
+  padding:22px 34px;
+  background:var(--brick);
+  border:6px solid var(--ink);
+  box-shadow:10px 10px 0 var(--ink);
+  transform:rotate(-1deg);
+}
+.logo h1{
+  margin:0;font-size:clamp(22px,5vw,42px);color:var(--block-light);
+  text-shadow:4px 4px 0 var(--ink), -1px -1px 0 var(--white);
+  line-height:1.4;
+}
+.logo p{margin:10px 0 0;font-size:12px;color:var(--white);letter-spacing:1px;}
+.byline{margin-top:14px;font-size:14px;color:var(--ink);background:var(--cream);display:inline-block;padding:4px 12px;border:3px solid var(--ink);}
+
+.menu{position:relative;z-index:4;margin-top:5vh;display:flex;flex-direction:column;gap:14px;align-items:flex-start;}
+.menu a{
+  font-size:16px;color:var(--white);text-shadow:2px 2px var(--ink);
+  padding:8px 10px 8px 34px;position:relative;transition:transform .1s;
+}
+.menu a::before{
+  content:"🍄";position:absolute;left:0;top:5px;font-size:18px;
+  opacity:0;transition:opacity .1s;
+}
+.menu a:hover, .menu a:focus{transform:translateX(6px);}
+.menu a:hover::before, .menu a:focus::before{opacity:1;}
+
+.mario-idle{
+  position:relative;z-index:4;margin-top:6vh;
+  width:32px;height:32px;
+  background:
+    radial-gradient(circle at 50% 30%, #E4785C 0 30%, transparent 31%),
+    linear-gradient(var(--ink) 0 8px, transparent 0);
+}
+.title-mario{
+  position:absolute;bottom:120px;left:8%;z-index:4;
+  width:34px;height:34px;
+  animation:hop 1.4s ease-in-out infinite;
+}
+.title-mario svg{width:100%;height:100%;}
+@keyframes hop{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+
+.foot{position:relative;z-index:4;width:100%;display:flex;justify-content:space-between;padding:14px 24px;font-size:12px;color:var(--white);text-shadow:2px 2px var(--ink);}
+
+/* ================= SHARED HUD (play/settings/help) ================= */
+.game-hud{
+  position:sticky;top:0;width:100%;z-index:20;
+  background:var(--ink);
+  border-bottom:5px solid var(--block-light);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 20px;font-size:12px;color:var(--cream);letter-spacing:1px;
+}
+.game-hud .hud-links{display:flex;gap:18px;}
+.game-hud a{padding:6px 10px;border:2px solid var(--cream);transition:.15s;}
+.game-hud a:hover{background:var(--cream);color:var(--ink);}
+
+/* ================= PLAY SCREEN — WORLD ================= */
+#play{
+  width:100%;
+  background:linear-gradient(var(--sky), #79B4FF 55%, var(--sky-deep) 100%);
+  align-items:stretch;
+}
+.world{width:100%;padding:0 0 80px;position:relative;}
+.section-wrap{max-width:880px;margin:0 auto;padding:40px 20px;position:relative;z-index:2;}
+
+/* Hero card */
+.hero-card{
+  background:var(--cream);border:6px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+  padding:28px 26px;margin-top:34px;color:var(--ink);position:relative;
+}
+.hero-card h1{font-size:20px;margin:0 0 10px;line-height:1.5;}
+.hero-card .role{font-size:16px;color:var(--brick);}
+.hero-card .meta{margin-top:14px;font-size:18px;display:flex;flex-wrap:wrap;gap:16px;}
+.hero-card .meta span{background:var(--block-light);border:3px solid var(--ink);padding:2px 10px;}
+.hero-coin{
+  position:absolute;top:-22px;right:20px;width:40px;height:40px;border-radius:50%;
+  background:var(--coin);border:4px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink);
+  animation:coinspin 2.2s linear infinite;font-family:'Press Start 2P';
+}
+@keyframes coinspin{0%{transform:rotateY(0);}50%{transform:rotateY(180deg);}100%{transform:rotateY(360deg);}}
+
+/* Speech / sign post for summary */
+.signpost{margin-top:40px;position:relative;}
+.signpost .board{
+  background:var(--white);color:var(--ink);border:5px solid var(--ink);
+  padding:20px 22px;font-size:19px;line-height:1.55;box-shadow:6px 6px 0 var(--ink);
+}
+.signpost .board::after{
+  content:"";position:absolute;left:34px;bottom:-38px;width:14px;height:38px;background:#8a5a2b;border:3px solid var(--ink);
+}
+.signpost h2{font-size:13px;color:var(--brick);margin:0 0 12px;}
+
+/* Question-mark block accordions */
+.qblocks{margin-top:56px;display:flex;flex-direction:column;gap:22px;}
+details.qblock{
+  background:var(--block);border:5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+  color:var(--ink);
+}
+details.qblock summary{
+  list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:14px;
+  font-size:15px;color:var(--white);text-shadow:2px 2px var(--ink);
+}
+details.qblock summary::-webkit-details-marker{display:none;}
+.qmark{
+  width:30px;height:30px;flex:0 0 30px;background:var(--block-light);border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P';font-size:16px;color:var(--ink);
+  animation:qbounce 1.6s ease-in-out infinite;
+}
+@keyframes qbounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+details.qblock[open] summary{background:rgba(0,0,0,.15);}
+.qblock-body{background:var(--cream);padding:18px 22px;border-top:4px solid var(--ink);}
+.qblock-body .role-line{font-size:15px;color:var(--brick);margin-bottom:10px;}
+.qblock-body ul{margin:0;padding-left:20px;font-size:17px;line-height:1.5;}
+.qblock-body li{margin-bottom:8px;}
+
+/* Pipe — education */
+.pipe-section{margin-top:56px;}
+.pipe-section h2.tag{font-size:13px;color:var(--white);text-shadow:2px 2px var(--ink);margin-bottom:16px;}
+.pipe{
+  background:var(--pipe);border:5px solid var(--ink);border-radius:10px 10px 4px 4px;
+  box-shadow:6px 6px 0 var(--ink);color:var(--white);position:relative;
+}
+.pipe-lip{height:20px;background:var(--pipe-dark);border-bottom:5px solid var(--ink);border-radius:10px 10px 0 0;margin:-5px -5px 0;}
+.pipe-body{padding:20px 22px;}
+.pipe-body .edu-row{margin-bottom:16px;padding-bottom:14px;border-bottom:2px dashed rgba(0,0,0,.3);}
+.pipe-body .edu-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.pipe-body .edu-row .school{font-size:16px;font-weight:bold;}
+.pipe-body .edu-row .grade{font-family:'Press Start 2P';font-size:11px;background:var(--ink);color:var(--coin);display:inline-block;padding:4px 8px;margin-top:6px;}
+
+/* Coins — achievements */
+.coin-grid{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;}
+.coin-card{
+  background:var(--cream);border:4px solid var(--ink);color:var(--ink);padding:16px;
+  box-shadow:5px 5px 0 var(--ink);font-size:15px;position:relative;padding-left:52px;
+}
+.coin-card::before{
+  content:"★";position:absolute;left:12px;top:14px;width:28px;height:28px;background:var(--coin);
+  border:3px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--ink);
+}
+
+/* Bricks — skills */
+.brickwall{margin-top:56px;}
+.brick-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.brick{
+  background:var(--brick);border:3px solid var(--ink);color:var(--white);
+  padding:10px 14px;font-size:14px;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .12s;cursor:default;
+}
+.brick:hover{transform:translateY(-6px);background:var(--brick-dark);}
+.brick-cat{font-family:'Press Start 2P';font-size:10px;color:var(--block-light);margin:18px 0 8px;text-shadow:2px 2px var(--ink);}
+
+/* Flags — projects */
+.levels{margin-top:56px;display:flex;flex-direction:column;gap:34px;}
+.level{
+  background:var(--cream);border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);
+  color:var(--ink);padding:22px 24px;position:relative;
+}
+.level .worldtag{font-family:'Press Start 2P';font-size:12px;color:var(--brick);margin-bottom:8px;}
+.level h3{margin:0 0 10px;font-size:17px;}
+.level p{font-size:17px;line-height:1.5;margin:0 0 12px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:var(--pipe);border:2px solid var(--ink);color:var(--white);font-size:13px;padding:3px 10px;}
+.flagpole{position:absolute;right:22px;top:-14px;width:6px;height:calc(100% + 16px);background:var(--ink);}
+.flagpole::after{content:"";position:absolute;top:0;right:6px;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:22px solid var(--brick);}
+
+/* Ground strip decorative under world */
+.world-ground{width:100%;height:70px;background:repeating-linear-gradient(90deg,var(--ground) 0 38px,var(--brick-dark) 38px 40px);border-top:6px solid var(--ink);position:relative;z-index:2;}
+
+/* Floating mario walking across the whole play page (background layer) */
+.walker{
+  position:fixed;bottom:74px;left:-40px;width:30px;height:30px;z-index:1;pointer-events:none;
+  animation:walk 14s linear infinite;
+}
+@keyframes walk{
+  0%{left:-40px;}
+  100%{left:110%;}
+}
+.walker svg{width:100%;height:100%;animation:legs .3s steps(2) infinite;}
+@keyframes legs{0%{transform:translateY(0);}50%{transform:translateY(-2px);}100%{transform:translateY(0);}}
+
+.floatblock{position:fixed;z-index:1;pointer-events:none;width:26px;height:26px;background:var(--block-light);border:3px solid var(--ink);opacity:.5;animation:qbounce 2.4s ease-in-out infinite;}
+.fb1{top:18%;left:6%;}
+.fb2{top:32%;right:8%;animation-delay:.6s;}
+.fb3{top:60%;left:4%;animation-delay:1.1s;}
+.fb4{top:74%;right:6%;animation-delay:1.7s;}
+
+.footer-castle{max-width:880px;margin:60px auto 0;padding:0 20px;text-align:center;color:var(--white);text-shadow:2px 2px var(--ink);}
+.footer-castle .flagline{font-family:'Press Start 2P';font-size:14px;margin-bottom:16px;}
+.contact-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:30px;}
+.contact-row a, .contact-row span{background:var(--cream);color:var(--ink);border:3px solid var(--ink);padding:8px 14px;font-size:14px;box-shadow:4px 4px 0 var(--ink);}
+.contact-row a:hover{background:var(--block-light);}
+
+/* ================= SETTINGS SCREEN ================= */
+#settings, #help{width:100%;min-height:100vh;background:var(--sky-deep);align-items:center;justify-content:flex-start;}
+.panel{
+  max-width:560px;width:92%;margin:40px auto;background:var(--cream);color:var(--ink);
+  border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:30px 28px;
+}
+.panel h2{font-size:16px;margin:0 0 20px;color:var(--brick);}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:2px dashed rgba(0,0,0,.25);}
+.toggle-row:last-of-type{border-bottom:none;}
+.toggle-row .label{font-size:18px;}
+.toggle-row .sub{font-size:13px;color:#555;margin-top:4px;}
+
+.switch{position:relative;display:inline-block;width:74px;height:36px;flex:0 0 74px;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{
+  position:absolute;cursor:pointer;inset:0;background:var(--brick);border:3px solid var(--ink);transition:.2s;
+}
+.slider::before{
+  content:"OFF";position:absolute;height:26px;width:32px;left:3px;top:2px;
+  background:var(--cream);border:2px solid var(--ink);transition:.2s;
+  font-family:'Press Start 2P';font-size:7px;display:flex;align-items:center;justify-content:center;color:var(--ink);
+}
+input:checked + .slider{background:var(--pipe);}
+input:checked + .slider::before{transform:translateX(34px);content:"ON";}
+input:focus-visible + .slider{outline:3px solid var(--block-light);outline-offset:2px;}
+
+.settings-note{margin-top:24px;font-size:14px;color:#444;line-height:1.5;}
+.back-link{display:inline-block;margin-top:26px;font-size:14px;background:var(--ink);color:var(--coin);padding:10px 16px;border:3px solid var(--ink);}
+.back-link:hover{background:var(--brick);}
+
+/* ================= HELP SCREEN ================= */
+.help-list{font-size:17px;line-height:1.7;padding-left:22px;}
+.help-list li{margin-bottom:14px;}
+.help-list b{color:var(--brick);}
+
+/* Responsive */
+@media (max-width:640px){
+  body{font-size:18px;}
+  .logo h1{font-size:22px;}
+  .menu a{font-size:14px;}
+  .hud-bar{font-size:11px;}
+}
+
+/* Keyboard focus visibility */
+a:focus-visible, summary:focus-visible{outline:3px solid var(--block-light);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<!-- ============ TITLE SCREEN ============ -->
+<div class="screen" id="title">
+  <div class="hud-bar">
+    <span>CHARU&nbsp;&nbsp;000000</span>
+    <span>WORLD&nbsp;&nbsp;1-1</span>
+    <span>TIME&nbsp;&nbsp;400</span>
+  </div>
+
+  <div class="clouds">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+  </div>
+  <div class="hills"><div class="hill hillA"></div><div class="hill hillB"></div></div>
+  <div class="bushes"><div class="bush"></div><div class="bush"></div><div class="bush"></div><div class="bush"></div></div>
+
+  <div class="title-mario" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><rect width="16" height="16" fill="none"/>
+      <rect x="4" y="0" width="8" height="3" fill="#E4785C"/>
+      <rect x="3" y="3" width="10" height="2" fill="#7A1E12"/>
+      <rect x="4" y="5" width="8" height="3" fill="#E4785C"/>
+      <rect x="2" y="6" width="12" height="4" fill="#B53120"/>
+      <rect x="3" y="10" width="4" height="3" fill="#B53120"/>
+      <rect x="9" y="10" width="4" height="3" fill="#2038EC"/>
+      <rect x="2" y="13" width="4" height="2" fill="#1A0E00"/>
+      <rect x="10" y="13" width="4" height="2" fill="#1A0E00"/>
+    </svg>
+  </div>
+
+  <div class="logo-wrap">
+    <div class="logo">
+      <h1>SUPER<br>CHARU BROS.</h1>
+      <p>©2026 CHARUHASINI B S — A SOFTWARE ENGINEER'S JOURNEY</p>
+    </div>
+    <div><span class="byline">B.TECH AI &amp; DATA SCIENCE · BENGALURU</span></div>
+  </div>
+
+  <nav class="menu" aria-label="Main menu">
+    <a href="#play">PLAY GAME</a>
+    <a href="#settings">SETTINGS</a>
+    <a href="#help">HELP</a>
+  </nav>
+
+  <div class="ground"></div>
+  <div class="foot" style="position:relative;">
+    <span>TOP-&nbsp;000000</span>
+    <span>PRESS PLAY TO START</span>
+  </div>
+</div>
+
+<!-- ============ PLAY SCREEN — PORTFOLIO ============ -->
+<div class="screen" id="play">
+  <div class="game-hud">
+    <span>🍄 CHARU — WORLD 1-1</span>
+    <div class="hud-links">
+      <a href="#title">⏸ MENU</a>
+      <a href="#settings">🔊 SOUND</a>
+    </div>
+  </div>
+
+  <div class="walker" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><rect x="4" y="0" width="8" height="3" fill="#E4785C"/>
+      <rect x="3" y="3" width="10" height="2" fill="#7A1E12"/>
+      <rect x="4" y="5" width="8" height="3" fill="#E4785C"/>
+      <rect x="2" y="6" width="12" height="4" fill="#B53120"/>
+      <rect x="3" y="10" width="4" height="3" fill="#B53120"/>
+      <rect x="9" y="10" width="4" height="3" fill="#2038EC"/>
+      <rect x="2" y="13" width="4" height="2" fill="#1A0E00"/>
+      <rect x="10" y="13" width="4" height="2" fill="#1A0E00"/>
+    </svg>
+  </div>
+  <div class="floatblock fb1"></div>
+  <div class="floatblock fb2"></div>
+  <div class="floatblock fb3"></div>
+  <div class="floatblock fb4"></div>
+
+  <div class="world">
+    <div class="section-wrap">
+
+      <!-- HERO -->
+      <div class="hero-card">
+        <div class="hero-coin">★</div>
+        <h1 id="mera-naam">CHARUHASINI B S</h1>
+        <div class="role">SOFTWARE ENGINEER</div>
+        <div class="meta">
+          <span>📍 Bengaluru, India</span>
+          <span>📞 <a href="https://www.linkedin.com/in/charuhasini-b-s/" target="_blank">Linked-IN</a></span>
+          <span>✉ charuhasini.work@gmail.com</span>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="signpost">
+        <h2 class="tag">TOAD SAYS:</h2>
+        <div class="board">
+          Driven B.Tech AI &amp; Data Science graduate with hands-on experience in frontend
+          development and AI-powered tools. Seeking an entry-level Software Engineer role
+          to build scalable, user-centric software solutions.
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <h2 class="tag" style="margin-top:56px;">HIT THE BLOCKS — INTERNSHIP EXPERIENCE</h2>
+      <div class="qblocks">
+        <details class="qblock">
+          <summary><span class="qmark">?</span> INTERN TRAINEE ENGINEER — BALFOUR BEATTY</summary>
+          <div class="qblock-body">
+            <div class="role-line">Bengaluru · WFO · Nov 2025 – May 2026</div>
+            <ul>
+              <li>Built a Digital Rehearsal project-details website using React.js, including its data collection workflow.</li>
+              <li>Designed and delivered storyboard feature videos and PowerPoint presentations for executive project updates, cutting reporting time by 30% through structured content-narration dashboards.</li>
+              <li>Collaborated cross-functionally with product and engineering teams to produce scene-structured visual documentation for DR scenarios.</li>
+              <li>Researched Generative AI tools to inform product strategy and content accuracy, applying prompt-optimization techniques to improve AI output for technical writing.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qblock">
+          <summary><span class="qmark">?</span> TECHNICAL CONTENT CURATOR &amp; DEVELOPER — GENSPARK</summary>
+          <div class="qblock-body">
+            <div class="role-line">Bengaluru · Hybrid · Nov 2024 – June 2025</div>
+            <ul>
+              <li>Created structured technical content and developer documentation for a client-facing GenAI product.</li>
+              <li>Researched Generative AI tools to understand product strategy and content accuracy.</li>
+              <li>Applied prompt-optimization techniques to improve AI output quality for technical writing use cases.</li>
+              <li>Produced 30+ technical tutorial videos and accompanying blog content for developer audiences.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="pipe-section">
+        <h2 class="tag">WARP PIPE — EDUCATION</h2>
+        <div class="pipe">
+          <div class="pipe-lip"></div>
+          <div class="pipe-body">
+            <div class="edu-row">
+              <div class="school">BE. Artificial Intelligence &amp; Data Science — SNS College of Engineering</div>
+              <div>Nov 2021 – May 2025</div>
+              <div class="grade">CGPA 8.49</div>
+            </div>
+            <div class="edu-row">
+              <div class="school">Higher Secondary — Bharathi Matriculation</div>
+              <div>2019 – 2021</div>
+              <div class="grade">87.4%</div>
+            </div>
+            <div class="edu-row">
+              <div class="school">Secondary — Bharathi Matriculation</div>
+              <div>2018 – 2019</div>
+              <div class="grade">92%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <h2 class="tag" style="margin-top:56px;">COIN COLLECTION — ACHIEVEMENTS</h2>
+      <div class="coin-grid">
+        <div class="coin-card">AWS Cloud Consultant Certification — NCVET/NSDC, Level 6, 600 hrs, Grade A</div>
+        <div class="coin-card">All Round Performer Award (Gold, 2024) — institution-wide recognition across academics, leadership &amp; extracurriculars</div>
+        <div class="coin-card">Secretary General, IMUN Club, SNSCE (2023)</div>
+        <div class="coin-card">Outreach Lead, Google Developers Group (2024)</div>
+        <div class="coin-card">Robotic Process Automation: Executive Briefing — Udemy</div>
+        <div class="coin-card">Regional Table Tennis Player</div>
+        <div class="coin-card">Freelance Technical Content Curation &amp; Website Development (2023)</div>
+        <div class="coin-card">Languages: English, Tamil, Baduga, Kannada, German</div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="brickwall">
+        <h2 class="tag">BRICK WALL — SKILLS</h2>
+        <div class="brick-cat">LANGUAGES</div>
+        <div class="brick-row">
+          <div class="brick">Python</div><div class="brick">JavaScript</div><div class="brick">Java</div><div class="brick">SQL</div><div class="brick">HTML/CSS</div>
+        </div>
+        <div class="brick-cat">FRAMEWORKS &amp; WEB</div>
+        <div class="brick-row"><div class="brick">React.js</div><div class="brick">Responsive UI Development</div></div>
+        <div class="brick-cat">CLOUD &amp; DEVOPS</div>
+        <div class="brick-row"><div class="brick">AWS EC2</div><div class="brick">AWS S3</div><div class="brick">AWS IAM</div><div class="brick">DynamoDB</div><div class="brick">Docker</div><div class="brick">GitHub</div></div>
+        <div class="brick-cat">AI / ML</div>
+        <div class="brick-row"><div class="brick">GenAI Tools</div><div class="brick">Prompt Engineering</div><div class="brick">Data Visualization</div></div>
+        <div class="brick-cat">PRACTICES &amp; TOOLS</div>
+        <div class="brick-row"><div class="brick">Agile Methodology</div><div class="brick">Figma</div><div class="brick">MS Excel</div><div class="brick">Cisco Packet Tracer</div></div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="levels">
+        <h2 class="tag">LEVEL SELECT — PROJECTS</h2>
+        <div class="level">
+          <div class="flagpole"></div>
+          <div class="worldtag">WORLD 1-1</div>
+          <h3>SmartChef — AI-Powered Recipe Generator</h3>
+          <p>Built a React.js web app integrating a Generative AI backend; users enter available ingredients and the system suggests tailored recipes using LLM-powered API calls. Implemented ingredient-parsing logic and dynamic UI rendering to reduce recipe lookup time versus manual search, with documented performance metrics and API response benchmarks.</p>
+          <div class="chip-row"><span class="chip">React.js</span><span class="chip">REST API</span><span class="chip">GenAI Integration</span><span class="chip">CSS Modules</span></div>
+        </div>
+        <div class="level">
+          <div class="flagpole"></div>
+          <div class="worldtag">WORLD 1-2</div>
+          <h3>Stance Decoder — ML-Based Gym Posture Corrector</h3>
+          <p>Developed an automatic gym posture correction system using MediaPipe pose estimation and a custom ML classification model in Python, achieving real-time joint-angle analysis with 85% accuracy on test poses. Integrated with a PHP web layer for healthcare-oriented deployment; built and evaluated the model in Anaconda/Jupyter, reducing posture error-detection latency.</p>
+          <div class="chip-row"><span class="chip">Python</span><span class="chip">MediaPipe</span><span class="chip">Scikit-learn</span><span class="chip">PHP</span><span class="chip">Jupyter</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="world-ground"></div>
+
+    <div class="footer-castle">
+      <div class="flagline">🏁 THANKS FOR PLAYING</div>
+      <div class="contact-row">
+        <a href="mailto:charuhasini.work@gmail.com">✉ Email</a>
+        <a href="https://www.linkedin.com/in/charuhasini-b-s/" target="_blank">🔗 LinkedIn</a>
+        <a href="https://github.com/Charuhasini09" target="_blank">💻 GitHub</a>
+      </div>
+      <a href="#hero-card" class="back-link" onclick="event.preventDefault(); document.querySelector('.section-wrap').scrollIntoView({behavior:'smooth', block:'start'});">&#9650; BACK TO TOP</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SETTINGS SCREEN ============ -->
+<div class="screen" id="settings">
+  <div class="game-hud">
+    <span>⚙ SETTINGS</span>
+    <div class="hud-links"><a href="#title">⏸ MENU</a></div>
+  </div>
+  <div class="panel">
+    <h2>OPTIONS</h2>
+
+    <div class="toggle-row">
+      <div>
+        <div class="label">Background Music</div>
+        <div class="sub">8-bit overworld loop</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="musicToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <div>
+        <div class="label">Sound Effects</div>
+        <div class="sub">Blips on menu clicks &amp; blocks</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="sfxToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <p class="settings-note">
+      Music and sound effects are generated live in your browser (no audio files needed).
+      Turn Music ON to start the loop, OFF to stop it. Your browser requires a click to start
+      audio, so the very first toggle press is what kicks it off.
+    </p>
+    <a href="#title" class="back-link">&lt;-- BACK TO TITLE</a>
+  </div>
+</div>
+
+<!-- ============ HELP SCREEN ============ -->
+<div class="screen" id="help">
+  <div class="game-hud">
+    <span>❓ HELP</span>
+    <div class="hud-links"><a href="#title">⏸ MENU</a></div>
+  </div>
+  <div class="panel">
+    <h2>HOW TO PLAY</h2>
+    <ol class="help-list">
+      <li><b>PLAY GAME</b> opens the world — that's the portfolio. Mario runs along the bottom of the screen while you scroll through it.</li>
+      <li>Click any <b>? BLOCK</b> under "Internship Experience" to pop it open and reveal the bullet points inside, like knocking loose a coin.</li>
+      <li>The green <b>PIPE</b> holds Education — scroll down to warp through each stage of schooling.</li>
+      <li><b>Coins</b> are the Achievements — collect them all by reading through the grid.</li>
+      <li>The <b>Brick Wall</b> lists Skills grouped by category. Hover a brick and it bumps up, just like Mario knocking it from below.</li>
+      <li>Each <b>flag</b> in Level Select is a Project — the world number (1-1, 1-2) just marks the order they appear in.</li>
+      <li>Go to <b>SETTINGS</b> to turn the background music or sound effects on and off.</li>
+      <li>Use <b>⏸ MENU</b> at the top of any screen to return to the Title Screen at any time.</li>
+    </ol>
+    <a href="#title" class="back-link">&lt;-- BACK TO TITLE</a>
+  </div>
+</div>
+
+<script>
+/*
+  Everything above is plain HTML + CSS: page navigation uses #anchors and
+  the :target selector, the accordions use native <details>, and every
+  animation is a CSS keyframe. The only thing CSS genuinely cannot do is
+  produce sound, so this small script generates simple 8-bit tones with
+  the Web Audio API — no audio files, no external libraries.
+*/
+(function(){
+  var ctx = null;
+  function getCtx(){
+    if(!ctx){ ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+    return ctx;
+  }
+
+  function blip(freq, dur, type, vol){
+    if(!document.getElementById('sfxToggle').checked) return;
+    var c = getCtx();
+    var osc = c.createOscillator();
+    var gain = c.createGain();
+    osc.type = type || 'square';
+    osc.frequency.value = freq;
+    gain.gain.value = vol || 0.06;
+    osc.connect(gain).connect(c.destination);
+    gain.gain.setValueAtTime(gain.gain.value, c.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+    osc.start();
+    osc.stop(c.currentTime + dur);
+  }
+
+  // click / navigation blip
+  document.querySelectorAll('a, summary').forEach(function(el){
+    el.addEventListener('click', function(){ blip(660, 0.09); });
+  });
+
+  // ---- tiny generated chiptune loop ----
+  var notes = [523,523,0,523,0,392,523,0,659,0,0,392,0,0,330,0,440,0,392,0,349,0,330,0,294,0,294,0,349,0,392,0];
+  var noteLen = 0.16;
+  var loopTimer = null;
+  var step = 0;
+
+  function playLoopStep(){
+    var freq = notes[step % notes.length];
+    if(freq > 0){
+      var c = getCtx();
+      var osc = c.createOscillator();
+      var gain = c.createGain();
+      osc.type = 'square';
+      osc.frequency.value = freq;
+      gain.gain.value = 0.045;
+      osc.connect(gain).connect(c.destination);
+      gain.gain.setValueAtTime(gain.gain.value, c.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + noteLen * 0.9);
+      osc.start();
+      osc.stop(c.currentTime + noteLen);
+    }
+    step++;
+  }
+
+  var musicToggle = document.getElementById('musicToggle');
+  musicToggle.addEventListener('change', function(){
+    if(musicToggle.checked){
+      getCtx().resume();
+      if(loopTimer) clearInterval(loopTimer);
+      loopTimer = setInterval(playLoopStep, noteLen * 1000);
+    } else {
+      if(loopTimer){ clearInterval(loopTimer); loopTimer = null; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
+index.html
+Displaying index.html.
